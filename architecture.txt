@@ -1,0 +1,17 @@
+BASIC DATA STRUCTURE OF THE APP THAT IS USED TO BUILD THE API:
+
+Idea: You run a marketing campaign, and you have different pieces of content that you want to create for that campaign.
+
+Campaigns:
+    - campaign_id: int
+    - name: str
+    - due_date -> Some date to tie the campaign to. Basically, when is the campaign due? (set by the user)
+    -created_at -> When the campaign was created (automatically set by the system/backend)
+
+Pieces: is something that we create for a campaign. It could be a blog post, a social media post, an email, etc. Piece relies on the campaign (campaign_id). 
+    - piece_id: int
+    - campaign_id: int
+    - name: str
+    - content
+    - content_type
+    - created_at 
