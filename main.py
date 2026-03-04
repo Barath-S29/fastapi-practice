@@ -1,4 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from datetime import datetime
+from typing import Any      # This is used to remove the error that was showing because of the psuedo database(array of dictionary)
 
 '''
     app is an instance of FastAPI, which is the main entry point for our application. (We create an instance of FastAPI and assign it to variable app)
@@ -23,9 +25,31 @@ app = FastAPI(root_path="/api/v1")
 async def root():
     return {"note": "Hello World"}
 
+data : Any = [
+    {
+        "campaign_id" : 1,
+        "name": "Summer Launch",
+        "due_date" : datetime.now(),
+        "created_at" : datetime.now()
+    },
+    {
+        "campaign_id" : 2,
+        "name": "Winter Launch",
+        "due_date" : datetime.now(),
+        "created_at" : datetime.now()
+    }
+]
 
 # Creating a new endpoint to retrieve all campaigns we are working with. 
 @app.get("/campaigns")
 async def read_campaigns():
-    return {"campaigns":"retrieved data successfully"}
+    return {"campaigns": data}
 
+
+# New endpoint to retrieve campaigns using ID
+@app.get("/campaigns/{id}")
+async def read_campaign(id: int):
+    for campaign in data:
+        if campaign.get("campaign_id") == id:
+            return {"campaign": campaign}
+    raise HTTPException(status_code=404)
