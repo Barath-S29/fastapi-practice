@@ -1,3 +1,9 @@
+BEST PRACTICE:
+    Create a mock application (in this case -> mock endpoints) with storing data in memory. Once everything is working properly, move on to database to store live data.
+    For now we will be using a mock database to store the data, which is going to be an "Array of Dictionaries", that is because we will be getting multiple Campaigns.
+    First, we will create all the endpoints and then code the API logic.
+
+
 BASIC DATA STRUCTURE OF THE APP THAT IS USED TO BUILD THE API:
 
 Idea: You run a marketing campaign, and you have different pieces of content that you want to create for that campaign.
@@ -17,6 +23,7 @@ Pieces: is something that we create for a campaign. It could be a blog post, a s
     - created_at 
 
 
-For now we will be using a mock database to store the data, which is going to be an "Array of Dictionaries", that is because we will be getting multiple Campaigns.
-
-First, we will create all the endpoints and then code the API logic.
+Database: 
+    We will be using an ORM (Object Relational Mapper) for storing and working with data (instead of storing in the memory). Using an ORM because we can deal with data as objects.
+SQLAlchemy and SQLModel are 2 options. And we will be going with SQLModel because it is recommended with fastAPI and it is by the same creators.
+It is like a combination of SQLAlchemy and Pydantic
