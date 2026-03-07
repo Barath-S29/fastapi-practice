@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from random import randint
 from datetime import datetime
 from typing import Any      # This is used to remove the error that was showing because of the psuedo database(array of dictionary)
 
@@ -53,3 +54,21 @@ async def read_campaign(id: int):
         if campaign.get("campaign_id") == id:
             return {"campaign": campaign}
     raise HTTPException(status_code=404)
+
+# We have the ability to read message from the request body {async def create_campaign(request : Request) -> When we look in docs we wont be able to pass in data, 
+# but when we use (body: dict[str , Any]) fastAPI will understand we are expecting data and will allow to pass data in the API docs page}
+# and we remove the body = await request.json()
+
+@app.post("/campaigns")
+async def create_campaign(body: dict[str , Any]):
+    
+    #new campaign will be a dictionary following the campaign structure
+    new_campaign : Any = {
+        "campaign_id" : randint(100,1000),
+        "name" : body.get("name") ,
+        "due_date" : body.get("due_date"),
+        "created_at" : datetime.now()
+    }
+
+    data.append(new_campaign)
+    return {"campaign": new_campaign}
