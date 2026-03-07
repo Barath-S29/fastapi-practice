@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from random import randint
 from datetime import datetime
 from typing import Any      # This is used to remove the error that was showing because of the psuedo database(array of dictionary)
@@ -59,7 +59,7 @@ async def read_campaign(id: int):
 # but when we use (body: dict[str , Any]) fastAPI will understand we are expecting data and will allow to pass data in the API docs page}
 # and we remove the body = await request.json()
 
-@app.post("/campaigns")
+@app.post("/campaigns", status_code=201)
 async def create_campaign(body: dict[str , Any]):           #new campaign will be a dictionary following the campaign structure, and it will be in the memory (that is once the app is restarted the data will be lost, this is just for testing purposes)
     new_campaign : Any = {
         "campaign_id" : randint(100,1000),
@@ -72,7 +72,6 @@ async def create_campaign(body: dict[str , Any]):           #new campaign will b
 
 
 # This endpoint will allow us to update a campaign using the ID. 
-
 @app.put("/campaigns/{id}")
 async def update_campaign(id : int ,body: dict[str , Any]):
     
@@ -91,3 +90,16 @@ async def update_campaign(id : int ,body: dict[str , Any]):
     
     raise HTTPException(status_code=404)
 
+
+
+# This endpoint will allow us to delete a campaign using the ID. 
+@app.delete("/campaigns/{id}")
+async def delete_campaign(id : int):
+    
+    for index, campaign in enumerate(data):
+        if campaign.get("campaign_id") == id:
+            data.pop(index)
+            return Response(status_code=204)          
+    raise HTTPException(status_code=404)
+
+# The HTTP 204 (No Content) status code indicates that the server successfully processed the request, but is not returning any content in the response body
