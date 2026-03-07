@@ -60,15 +60,34 @@ async def read_campaign(id: int):
 # and we remove the body = await request.json()
 
 @app.post("/campaigns")
-async def create_campaign(body: dict[str , Any]):
-    
-    #new campaign will be a dictionary following the campaign structure
+async def create_campaign(body: dict[str , Any]):           #new campaign will be a dictionary following the campaign structure, and it will be in the memory (that is once the app is restarted the data will be lost, this is just for testing purposes)
     new_campaign : Any = {
         "campaign_id" : randint(100,1000),
         "name" : body.get("name") ,
         "due_date" : body.get("due_date"),
         "created_at" : datetime.now()
-    }
-
+    }                   
     data.append(new_campaign)
     return {"campaign": new_campaign}
+
+
+# This endpoint will allow us to update a campaign using the ID. 
+
+@app.put("/campaigns/{id}")
+async def update_campaign(id : int ,body: dict[str , Any]):
+    
+    for index, campaign in enumerate(data):
+        if campaign.get("campaign_id") == id:
+
+            updated_campaign : Any = {
+                "campaign_id" : id,
+                "name" : body.get("name") ,
+                "due_date" : body.get("due_date"),
+                "created_at" : campaign.get("created_at")
+            }
+
+            data[index] = updated_campaign
+            return {"campaign" : updated_campaign}
+    
+    raise HTTPException(status_code=404)
+
