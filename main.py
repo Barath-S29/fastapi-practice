@@ -3,6 +3,16 @@ from random import randint
 from datetime import datetime
 from typing import Any      # This is used to remove the error that was showing because of the psuedo database(array of dictionary)
 
+from sqlmodel import create_engine      
+
+# These commands can be found in the FastAPI docs for database connection and are always the same. 
+sqlite_file_name = "database.db"        # This file will be created in your current working directory
+sqlite_url = f"sqlite:///{sqlite_file_name}"    # This is the connection string
+
+connect_args = {"check_same_thread" : False}
+engine = create_engine(sqlite_url, connect_args=connect_args)       # Used for interaction with the database
+
+
 '''
     app is an instance of FastAPI, which is the main entry point for our application. (We create an instance of FastAPI and assign it to variable app)
     It allows us to define routes, handle requests, and manage the overall behavior of our API.
